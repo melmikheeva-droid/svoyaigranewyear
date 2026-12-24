@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b22">
+  <title>Новогодняя своя игра</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><span>НОВОГОДНЯЯ<br><b>СВОЯ ИГРА</b></span></div>
+    <div class="top-note">Праздничная интеллектуальная битва · 2027</div>
+  </header>
+
+  <main class="shell">
+    <section id="home" class="panel hero">
+      <div class="eyebrow">✨ ПРАЗДНИЧНЫЙ КВИЗ</div>
+      <h1>Проверь свою<br><em>новогоднюю интуицию</em></h1>
+      <p class="lead">Три игрока. Два раунда вопросов. Один финальный раунд со ставками.</p>
+      <div class="home-actions">
+        <button class="btn btn-gold" id="createRoomBtn">Создать комнату</button>
+        <button class="btn btn-outline" id="showJoinBtn">Присоединиться</button>
+      </div>
+      <div id="homeMessage" class="message" role="status"></div>
+      <div id="joinBox" class="join-box hidden">
+        <label>Код комнаты<input id="joinCode" maxlength="8" placeholder="Например, AB12CD"></label>
+        <label>Ваше имя<input id="joinName" maxlength="24" placeholder="Как к вам обращаться?"></label>
+        <button class="btn btn-gold" id="joinBtn">Войти в комнату</button>
+        <button class="btn btn-outline" id="hostLoginBtn">Вернуться как ведущий</button>
+      </div>
+      <div class="feature-row">
+        <span>❄️ 3 участника</span><span>❄️ 46 вопросов</span><span>❄️ Новогодняя атмосфера</span>
+      </div>
+    </section>
+
+    <section id="lobby" class="panel hidden">
+      <div class="section-head"><div><div class="eyebrow">ИГРОВАЯ КОМНАТА</div><h2>Ожидание игроков</h2></div><span class="room-code" id="roomCodeDisplay">—</span></div>
+      <p class="muted">Отправьте друзьям код или ссылку-приглашение.</p>
+      <div class="invite-row"><input id="inviteLink" readonly><button class="btn btn-small btn-outline" id="copyInviteBtn">Копировать</button></div>
+      <div id="lobbyPlayers" class="players-grid"></div>
+      <div id="hostPinBox" class="pin-box hidden">
+        <label>PIN ведущего<input id="hostPin" type="password" inputmode="numeric" maxlength="8" placeholder="Придумайте PIN"></label>
+        <p class="tiny">Запомните PIN: он понадобится для управления игрой.</p>
+      </div>
+      <div class="button-row">
+        <button class="btn btn-outline" id="leaveRoomBtn">Выйти</button>
+        <button class="btn btn-gold" id="startGameBtn">Начать игру</button>
+      </div>
+      <div id="lobbyMessage" class="message"></div>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="scoreboard" id="scoreboard"></div>
+      <div class="game-layout">
+        <div class="panel board-panel">
+          <div class="section-head"><div><div class="eyebrow" id="roundLabel">РАУНД 1</div><h2 id="roundTitle">Разминка</h2></div><span class="status-pill" id="gameStatus">Игра идёт</span></div>
+          <div id="questionBoard" class="question-board"></div>
+        </div>
+        <aside class="panel side-panel">
+          <div class="eyebrow">ТЕКУЩИЙ ВОПРОС</div>
+          <div id="questionCategory" class="category-name">Выберите вопрос</div>
+          <div id="questionValue" class="question-value">—</div>
+          <div id="questionText" class="question-text">Вопрос появится здесь.</div>
+          <div id="answerArea" class="answer-area hidden">
+            <label>Ваш ответ<input id="playerAnswer" maxlength="180" placeholder="Введите ответ"></label>
+            <button class="btn btn-gold" id="submitAnswerBtn">Ответить</button>
+          </div>
+          <div id="hostControls" class="host-controls hidden">
+            <div class="host-answer" id="hostAnswer"></div>
+            <button class="btn btn-outline" id="revealBtn">Показать правильный ответ</button>
+            <div id="decisionControls" class="button-row hidden">
+              <button class="btn btn-gold" id="correctBtn">Верно</button>
+              <button class="btn btn-danger" id="wrongBtn">Неверно</button>
+            </div>
+            <div class="bonus-box">
+              <label>Бонус за креативность (+50)<select id="bonusPlayer"></select></label>
+              <button class="btn btn-small btn-outline" id="bonusBtn">Начислить +50</button>
+            </div>
+            <button class="btn btn-outline full" id="closeQuestionBtn">Закрыть вопрос</button>
+            <button class="btn btn-outline full" id="skipBtn">Следующий раунд</button>
+          </div>
+          <div id="answerStatus" class="message"></div>
+          <div class="tiny privacy-note">Ответы игроков видит только ведущий. Не переключайтесь между вкладками во время вопроса.</div>
+        </aside>
+      </div>
+      <div class="panel host-log-panel"><div class="section-head"><h3>События комнаты</h3><span class="tiny">Видно ведущему</span></div><div id="eventLog" class="event-log"></div></div>
+    </section>
+
+    <section id="final" class="panel hidden">
+      <div class="eyebrow">ФИНАЛЬНЫЙ РАУНД</div><h2>Время сделать ставку</h2>
+      <p class="muted">Ставка не может превышать ваш текущий счёт. Ставки и ответы скрыты от других игроков.</p>
+      <div id="finalQuestion" class="final-question"></div>
+      <div id="finalBetArea" class="final-bet-area">
+        <label>Ваша ставка<input id="finalBet" type="number" min="0" step="50" value="0"></label>
+        <label>Ваш ответ<input id="finalAnswer" maxlength="180" placeholder="Введите ответ"></label>
+        <button class="btn btn-gold" id="lockFinalBtn">Зафиксировать ставку и ответ</button>
+      </div>
+      <div id="finalHostArea" class="host-controls hidden">
+        <button class="btn btn-gold" id="revealFinalBtn">Раскрыть результаты</button>
+        <div id="finalResults"></div>
+      </div>
+    </section>
+
+    <section id="results" class="panel hidden">
+      <div class="eyebrow">ИГРА ЗАВЕРШЕНА</div><h2>Наши поздравления!</h2>
+      <div id="podium" class="podium"></div>
+      <button class="btn btn-gold" id="newGameBtn">Новая игра</button>
+    </section>
+  </main>
+
+  <footer>Собрано для праздничного вечера <span>✦</span> 2027</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
